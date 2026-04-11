@@ -1,0 +1,175 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f7ff; /* Giữ nguyên màu nền của bạn */
+
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  background: #3b82f6;
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+
+.logo b {
+  color: #3b82f6;
+}
+
+.menu {
+  text-align: center;
+}
+
+.menu a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #444;
+  font-size: 18px;
+  position: relative;
+}
+
+.menu a.active {
+  color: #3b82f6;
+}
+
+.menu a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #3b82f6;
+}
+
+.nav-right {
+  text-align: right;
+}
+
+.login {
+  margin-right: 15px;
+  text-decoration: none;
+  color: #444;
+}
+
+.btn-book {
+  background: linear-gradient(to right, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+}
+
+/* ===== TITLE ===== */
+.place-header {
+  text-align: center;
+  margin: 40px 0 20px 0;
+}
+
+.place-header h2 {
+  font-size: 36px;
+  color: #1e293b;
+}
+
+/* ===== BOOKING FORM (MỚI) ===== */
+.booking-content {
+  max-width: 400px;
+  margin: 0 auto 40px auto;
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* Nhãn chính */
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+  padding: 20px;
+}
+
+/* Các ô nhập liệu */
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="email"],
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  font-size: 16px;
+}
+
+/* Radio layout */
+.radio-group {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.radio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Nhãn cho nút Radio */
+.radio-label {
+  display: inline !important;
+  font-weight: normal !important;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+/* Nút đăng ký màu cam giống ảnh mẫu */
+.btn-submit {
+  width: 100%;
+  background-color: #ff9800;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #e68a00;
+}
+.form-group {
+  margin-bottom: 25px; /* Tăng từ 15px lên 25px hoặc 30px để thoáng hơn */
+}

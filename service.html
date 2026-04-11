@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dịch vụ book Tour</title>
+    <link rel="stylesheet" href="./css/place.css" />
+  </head>
+
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🌐</span>
+          <span>ICAN-<b>TRAVEL</b></span>
+        </div>
+
+        <nav class="menu">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./place.html">Điểm đến</a>
+          <a href="./service.html" class="active">Dịch vụ</a>
+          <a href="./website.html">Về chúng tôi</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="#" class="login">Đăng nhập</a>
+          <button class="btn-book">Đặt Tour Ngay</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== TITLE ===== -->
+    <div class="place-header">
+      <h2>Dịch vụ</h2>
+    </div>
+    <div class="detail-container" id="place-detail"></div>
+    <div>
+      <script type="module">
+        import {
+          local_key,
+          getItemFromLocal,
+        } from "./js/services/localStorage.js";
+        import { Place } from "./js/models/place.js";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const placeId = urlParams.get("id");
+
+        const rawData = getItemFromLocal(local_key.PLACES);
+        const places = rawData.map(
+          (item) =>
+            new Place(
+              item.image,
+              item.place,
+              item.title,
+              item.content,
+              item.price
+            )
+        );
+
+        const container = document.getElementById("place-detail");
+
+        if (placeId !== null && placeId >= 0 && placeId < places.length) {
+          const place = places[placeId];
+
+          container.innerHTML = `
+          <div class="detail-card">
+            <img src="${place.image}" class="detail-img"/>
+
+            <div class="detail-body">
+              <h2>${place.title}</h2>
+              <p class="location">📍 ${place.place}</p>
+
+              <p class="desc">${place.content}</p>
+
+              
+            </div>
+          </div>
+        `;
+        } else {
+          container.innerHTML = `
+          <h2 style="color:red;">Không tìm thấy địa điểm</h2>
+          <a href="place.html">Quay lại</a>
+        `;
+        }
+      </script>
+    </div>
+    <div class="booking-form">
+      <div class="booking-content">
+        <form id="booking-form">
+          <div class="form-group">
+            <label for="sign-up-name">Tên đăng kí:</label>
+            <input type="text" id="sign-up-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Số điện thoại:</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              pattern="[0-9]{10}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email cá nhân:</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tour-choice">Chọn tour:</label>
+            <select id="tour-choice" name="tour">
+              <option value="ha-long">Hạ Long</option>
+              <option value="italy">Nước Ý</option>
+              <option value="paris">Paris</option>
+              <option value="japan">Nhật Bản</option>
+              <option value="korea">Hàn Quốc</option>
+              <option value="thailand">Thái Lan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Hình thức:</label>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="rieng"
+                name="hinh-thuc"
+                value="rieng"
+                checked
+              />
+              <label for="rieng" class="radio-label">Đi riêng</label>
+              <input type="radio" id="ghep" name="hinh-thuc" value="ghep" />
+              <label for="ghep" class="radio-label">Đi ghép</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Thời gian:</label>
+            <div class="radio-stack">
+              <div>
+                <input
+                  type="radio"
+                  id="trong-ngay"
+                  name="thoi-gian"
+                  value="trong-ngay"
+                  checked
+                />
+                <label for="trong-ngay" class="radio-label">Trong ngày</label>
+              </div>
+              <div>
+                <input type="radio" id="2n1d" name="thoi-gian" value="2n1d" />
+                <label for="2n1d" class="radio-label">2N1Đ</label>
+              </div>
+              <div>
+                <input type="radio" id="3n2d" name="thoi-gian" value="3n2d" />
+                <label for="3n2d" class="radio-label">3N2Đ</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Đăng kí</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="./js/pages/home.js"></script>
+  </body>
+</html>

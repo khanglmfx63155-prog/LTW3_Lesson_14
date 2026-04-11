@@ -3,21 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ICANTECH Media Ranking</title>
-    <link rel="stylesheet" href="./css/style.css" />
+    <title>Các địa điểm nổi bật</title>
+    <link rel="stylesheet" href="./css/place.css" />
   </head>
 
   <body>
-    <header>
-      <nav class="nav_center_horizontal">
-        <a href="./index.html">Trang chủ</a>
-        <a href="./place.html" class="active">Điểm đến</a>
-        <a href="#">Dịch vụ</a>
-      </nav>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🌐</span>
+          <span>ICAN-<b>TRAVEL</b></span>
+        </div>
+
+        <nav class="menu">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./place.html" class="active">Điểm đến</a>
+          <a href="./service.html">Dịch vụ</a>
+          <a href="./website.html">Về chúng tôi</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="#" class="login">Đăng nhập</a>
+          <button class="btn-book">Đặt Tour Ngay</button>
+        </div>
+      </div>
     </header>
 
-    <div id="media-ls"></div>
+    <!-- ===== TITLE ===== -->
+    <div class="place-header">
+      <h2>Điểm Đến Nổi Bật</h2>
+      <p>Khám phá những vùng đất tuyệt vời cùng ICAN-TRAVEL</p>
+    </div>
 
-    <script type="module" src="./script.js"></script>
+    <!-- ===== LIST ===== -->
+    <div id="place-list" class="place-list"></div>
+
+    <!-- JS -->
+    <script type="module" src="./js/pages/home.js"></script>
   </body>
 </html>

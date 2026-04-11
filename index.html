@@ -3,21 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <title>ICAN-TRAVEL</title>
-    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/index.css" />
   </head>
   <body>
-    <header>
-      <nav class="nav_center_horizontal">
-        <a href="./index.html" class="active">Trang chủ</a>
-        <a href="./place.html">Điểm đến</a>
-        <a href="#">Dịch vụ</a>
-      </nav>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+          <span class="logo-icon">🌐</span>
+          <span>ICAN-<b>TRAVEL</b></span>
+        </div>
+
+        <!-- Menu -->
+        <nav class="menu">
+          <a href="./index.html" class="active">Trang chủ</a>
+          <a href="./place.html">Điểm đến</a>
+          <a href="./service.html">Dịch vụ</a>
+          <a href="./website.html">Về chúng tôi</a>
+        </nav>
+
+        <!-- Right -->
+        <div class="nav-right">
+          <a href="#" class="login">Đăng nhập</a>
+          <button class="btn-book">Đặt Tour Ngay</button>
+        </div>
+      </div>
     </header>
+
+    <!-- ===== CONTENT ===== -->
     <div class="container">
       <div class="icantravel">
         <h1>ICAN-TRAVEL</h1>
         <p>"Hãy để ICAN-TRAVEL dẫn bạn đến mọi nơi"</p>
       </div>
+
+      <!-- Slideshow -->
       <div class="slideshow-container">
         <div class="slide">
           <img
@@ -46,10 +67,11 @@
         <button class="nav-btn prev" onclick="plusSlides(-1)">❮</button>
         <button class="nav-btn next" onclick="plusSlides(1)">❯</button>
       </div>
-      <div>
-        <button class="btn-info">Xem thêm</button>
-      </div>
+
+      <button class="btn-info">Xem thêm</button>
     </div>
+
+    <!-- JS -->
     <script>
       let slideIndex = 0;
       const slides = document.getElementsByClassName("slide");
@@ -68,7 +90,6 @@
         showSlide(slideIndex);
       }
 
-      // Hiển thị slide đầu tiên
       showSlide(slideIndex);
     </script>
   </body>

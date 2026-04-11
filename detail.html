@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết địa điểm</title>
+    <link rel="stylesheet" href="./css/detail.css" />
+  </head>
+
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🌐</span>
+          <span>ICAN-<b>TRAVEL</b></span>
+        </div>
+
+        <nav class="menu">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./place.html">Điểm đến</a>
+          <a href="#">Dịch vụ</a>
+          <a href="#">Về chúng tôi</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="#" class="login">Đăng nhập</a>
+          <button class="btn-book">Đặt Tour Ngay</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="detail-container" id="place-detail"></div>
+
+    <!-- ===== JS ===== -->
+    <script type="module">
+      import {
+        local_key,
+        getItemFromLocal,
+      } from "./js/services/localStorage.js";
+      import { Place } from "./js/models/place.js";
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const placeId = urlParams.get("id");
+
+      const rawData = getItemFromLocal(local_key.PLACES);
+      const places = rawData.map(
+        (item) =>
+          new Place(
+            item.image,
+            item.place,
+            item.title,
+            item.content,
+            item.price
+          )
+      );
+
+      const container = document.getElementById("place-detail");
+
+      if (placeId !== null && placeId >= 0 && placeId < places.length) {
+        const place = places[placeId];
+
+        container.innerHTML = `
+          <div class="detail-card">
+            <img src="${place.image}" class="detail-img"/>
+
+            <div class="detail-body">
+              <h2>${place.title}</h2>
+              <p class="location">📍 ${place.place}</p>
+
+              <p class="desc">${place.content}</p>
+
+              <div class="price-box">
+                <span>Giá từ</span>
+                <h3>${place.price}</h3>
+              </div>
+
+              <a href="place.html" class="btn-back">← Quay lại</a>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <h2 style="color:red;">Không tìm thấy địa điểm</h2>
+          <a href="place.html">Quay lại</a>
+        `;
+      }
+    </script>
+  </body>
+</html>
