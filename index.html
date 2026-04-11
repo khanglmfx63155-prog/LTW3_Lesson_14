@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICAN-TRAVEL</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="nav_center_horizontal">
+        <a href="./index.html" class="active">Trang chủ</a>
+        <a href="./place.html">Điểm đến</a>
+        <a href="#">Dịch vụ</a>
+      </nav>
+    </header>
+    <div class="container">
+      <div class="icantravel">
+        <h1>ICAN-TRAVEL</h1>
+        <p>"Hãy để ICAN-TRAVEL dẫn bạn đến mọi nơi"</p>
+      </div>
+      <div class="slideshow-container">
+        <div class="slide">
+          <img
+            src="https://images.pexels.com/photos/926813/pexels-photo-926813.jpeg"
+          />
+        </div>
+
+        <div class="slide">
+          <img
+            src="https://images.pexels.com/photos/8289959/pexels-photo-8289959.jpeg"
+          />
+        </div>
+
+        <div class="slide">
+          <img
+            src="https://images.pexels.com/photos/5273874/pexels-photo-5273874.jpeg"
+          />
+        </div>
+
+        <div class="slide">
+          <img
+            src="https://images.pexels.com/photos/35977852/pexels-photo-35977852.jpeg"
+          />
+        </div>
+
+        <button class="nav-btn prev" onclick="plusSlides(-1)">❮</button>
+        <button class="nav-btn next" onclick="plusSlides(1)">❯</button>
+      </div>
+      <div>
+        <button class="btn-info">Xem thêm</button>
+      </div>
+    </div>
+    <script>
+      let slideIndex = 0;
+      const slides = document.getElementsByClassName("slide");
+
+      function showSlide(index) {
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        slides[index].style.display = "block";
+      }
+
+      function plusSlides(n) {
+        slideIndex += n;
+        if (slideIndex >= slides.length) slideIndex = 0;
+        if (slideIndex < 0) slideIndex = slides.length - 1;
+        showSlide(slideIndex);
+      }
+
+      // Hiển thị slide đầu tiên
+      showSlide(slideIndex);
+    </script>
+  </body>
+</html>
