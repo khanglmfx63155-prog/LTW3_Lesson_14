@@ -128,3 +128,33 @@ body {
   border-radius: 8px;
   text-decoration: none;
 }
+/* ===== NÚT QUAY LẠI GÓC TRÊN ===== */
+.btn-back-top {
+  position: absolute;
+  top: 38px;
+  left: 40px;
+  background: #3b82f6;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* ===== NÚT ĐẶT TOUR ===== */
+.btn-book-detail {
+  display: inline-block;
+  background: linear-gradient(to right, #3b82f6, #2563eb);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+/* container phải relative để nút nằm đúng */
+.detail-container {
+  position: relative;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
