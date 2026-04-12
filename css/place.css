@@ -4,7 +4,13 @@
   padding: 0;
   box-sizing: border-box;
 }
-
+/* ===== LOGO LINK ===== */
+.logo-link {
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
 /* ===== BODY ===== */
 body {
   font-family: Arial, sans-serif;
@@ -124,12 +130,17 @@ body {
 /* IMAGE */
 .place-img {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f0f0f0;
 }
 
 .place-img img {
   width: 100%;
-  height: 220px;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .tag {

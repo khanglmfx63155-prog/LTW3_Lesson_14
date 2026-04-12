@@ -7,6 +7,9 @@ const placeList = document.getElementById("place-list");
 function renderPlaces(arr) {
   placeList.innerHTML = "";
 
+  // Sử dụng DocumentFragment để tối ưu hiệu năng
+  const fragment = document.createDocumentFragment();
+
   arr.forEach((item, index) => {
     const div = document.createElement("div");
     div.className = "place-card";
@@ -27,13 +30,15 @@ function renderPlaces(arr) {
             <span>GIÁ TỪ</span>
             <b>${item.price}</b>
           </div>
-          <a href="detail.html?id=${index}" class="btn-detail">Chi tiết</a>
+          <a href="./detail.html?id=${index}" class="btn-detail">Chi tiết</a>
         </div>
       </div>
     `;
 
-    placeList.appendChild(div);
+    fragment.appendChild(div);
   });
+
+  placeList.appendChild(fragment);
 }
 
 renderPlaces(places);

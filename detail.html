@@ -1,17 +1,46 @@
-const urlParams = new URLSearchParams(window.location.search); const placeId =
-urlParams.get("id"); const rawData = getItemFromLocal(local_key.PLACES); const
-places = rawData.map( (item) => new Place( item.image, item.place, item.title,
-item.content, item.price ) ); console.log("ID:", placeId);
-console.log("PLACES:", places); if (placeId !== null && places[placeId]) { const
-place = places[placeId]; container.innerHTML = `
-<div class="detail-card">
-  <img src="${place.image}" class="detail-img" />
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết địa điểm</title>
+    <link rel="stylesheet" href="./css/detail.css" />
+  </head>
 
-  <div class="detail-body">
-    <h2>${place.title}</h2>
-    <p>📍 ${place.place}</p>
-    <p>${place.content}</p>
-    <h3>${place.price}</h3>
-  </div>
-</div>
-`; }
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="nav-container">
+        <a href="./index.html" class="logo-link">
+          <div class="logo">
+            <span class="logo-icon">🌐</span>
+            <span>ICAN-<b>TRAVEL</b></span>
+          </div>
+        </a>
+
+        <nav class="menu">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./place.html" class="active">Điểm đến</a>
+          <a href="./service.html">Dịch vụ</a>
+          <a href="./about.html">Về chúng tôi</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="#" class="login">Đăng nhập</a>
+          <button class="btn-book">Đặt Tour Ngay</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+      <div id="detail-container" class="detail-container"></div>
+    </div>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <p>&copy; 2024 ICAN-TRAVEL. All rights reserved.</p>
+    </footer>
+    <!-- JS -->
+    <script type="module" src="./js/pages/detail.js"></script>
+  </body>
+</html>

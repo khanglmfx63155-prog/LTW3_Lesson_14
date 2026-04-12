@@ -22,6 +22,14 @@ body {
   align-items: center;
 }
 
+/* ===== LOGO LINK ===== */
+.logo-link {
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -72,10 +80,22 @@ body {
 /* CONTAINER */
 .service-container {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 50px;
+  gap: 30px;
   padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* BOOKING WRAPPER - 2 COLUMNS */
+.booking-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  width: 100%;
+  max-width: 1000px;
+  align-items: flex-start;
 }
 
 /* FORM */
@@ -115,10 +135,83 @@ body {
 }
 
 /* IMAGE */
-.image-box img {
-  width: 500px;
-  border: 6px solid white;
+/* REMOVED - image-box no longer needed */
+
+/* TOUR INFO CARD */
+.tour-info-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.tour-info-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.tour-info-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tour-info-img .tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e0edff;
+  color: #3b82f6;
+  padding: 5px 10px;
   border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tour-info-body {
+  padding: 20px;
+}
+
+.tour-info-body .location {
+  color: #3b82f6;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.tour-info-body h3 {
+  font-size: 22px;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.tour-info-body .desc {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.tour-info-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.tour-info-price span {
+  font-size: 12px;
+  color: #888;
+}
+
+.tour-info-price b {
+  font-size: 18px;
+  color: #3b82f6;
 }
 
 /* FOOTER */

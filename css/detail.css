@@ -4,11 +4,18 @@
   padding: 0;
   box-sizing: border-box;
 }
-
+/* ===== LOGO LINK ===== */
+.logo-link {
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
 /* ===== BODY ===== */
 body {
   font-family: Arial, sans-serif;
   background: #f0f7ff;
+  /* text-align: center; */
 }
 
 /* ===== HEADER ===== */
@@ -71,36 +78,60 @@ body {
 
 /* ===== DETAIL ===== */
 .detail-container {
-  padding: 40px;
-  display: flex;
-  justify-content: center;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
 }
 
 .detail-card {
   background: white;
   border-radius: 15px;
-  max-width: 800px;
+  max-width: 600px;
   overflow: hidden;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+}
+
+.detail-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f0f0f0;
 }
 
 .detail-img {
   width: 100%;
-  height: 350px;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
+}
+
+.detail-img-wrapper .tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e0edff;
+  color: #3b82f6;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .detail-body {
   padding: 20px;
 }
 
-.detail-body h2 {
-  color: #1e293b;
-  margin-bottom: 10px;
-}
-
 .location {
   color: #3b82f6;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.detail-body h2 {
+  font-size: 24px;
+  color: #1e293b;
   margin-bottom: 15px;
 }
 
@@ -108,53 +139,63 @@ body {
   color: #555;
   line-height: 1.6;
   margin-bottom: 20px;
+  font-size: 15px;
 }
 
-.price-box span {
-  font-size: 14px;
+.detail-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.price span {
+  font-size: 12px;
   color: #888;
+  display: block;
+  margin-bottom: 4px;
 }
 
-.price-box h3 {
+.price b {
+  font-size: 18px;
   color: #3b82f6;
-  margin: 5px 0 20px;
 }
 
 .btn-back {
-  display: inline-block;
   background: #3b82f6;
   color: white;
-  padding: 10px 15px;
+  padding: 10px 16px;
   border-radius: 8px;
   text-decoration: none;
-}
-/* ===== NÚT QUAY LẠI GÓC TRÊN ===== */
-.btn-back-top {
-  position: absolute;
-  top: 38px;
-  left: 40px;
-  background: #3b82f6;
-  color: white;
-  padding: 8px 15px;
-  border-radius: 8px;
-  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
 }
 
-/* ===== NÚT ĐẶT TOUR ===== */
-.btn-book-detail {
-  display: inline-block;
+.btn-back:hover {
+  background: #2563eb;
+  transform: translateX(-3px);
+}
+
+.btn-book {
   background: linear-gradient(to right, #3b82f6, #2563eb);
   color: white;
-  padding: 12px 20px;
+  padding: 10px 16px;
   border-radius: 25px;
   text-decoration: none;
-  margin-top: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+  display: inline-block;
 }
 
-/* container phải relative để nút nằm đúng */
-.detail-container {
-  position: relative;
-  padding: 40px;
-  display: flex;
-  justify-content: center;
+.btn-book:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.footer {
+  width: 100%;
+  text-align: center;
+  margin-top: 30px;
 }

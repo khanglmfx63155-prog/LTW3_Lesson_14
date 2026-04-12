@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -10,10 +10,12 @@
     <!-- HEADER -->
     <header class="header">
       <div class="nav-container">
-        <div class="logo">
-          <span class="logo-icon">🌐</span>
-          <span>ICAN-<b>TRAVEL</b></span>
-        </div>
+        <a href="./index.html" class="logo-link">
+          <div class="logo">
+            <span class="logo-icon">🌐</span>
+            <span>ICAN-<b>TRAVEL</b></span>
+          </div>
+        </a>
 
         <nav class="menu">
           <a href="./index.html">Trang chủ</a>
@@ -34,54 +36,73 @@
 
     <!-- CONTENT -->
     <div class="service-container">
-      <!-- FORM -->
-      <form id="booking-form" class="form">
-        <label>Tên đăng kí:</label>
-        <input type="text" id="name" required />
+      <div class="booking-wrapper">
+        <!-- FORM (LEFT) -->
+        <form id="booking-form" class="form">
+          <label>Tên đăng kí:</label>
+          <input type="text" id="name" required />
 
-        <label>Số điện thoại:</label>
-        <input type="text" id="phone" required />
+          <label>Số điện thoại:</label>
+          <input type="text" id="phone" required />
 
-        <label>Email cá nhân:</label>
-        <input type="email" id="email" required />
+          <label>Email cá nhân:</label>
+          <input type="email" id="email" required />
 
-        <label>Chọn tour:</label>
-        <select id="tour">
-          <option>Vịnh Hạ Long</option>
-          <option>Rome - Ý</option>
-          <option>Paris - Pháp</option>
-          <option>Tokyo - Nhật Bản</option>
-          <option>Seoul - Hàn Quốc</option>
-          <option>Bangkok - Thái Lan</option>
-        </select>
+          <label>Chọn tour:</label>
+          <select id="tour">
+            <option>Vịnh Hạ Long</option>
+            <option>Khám phá nước Ý</option>
+            <option>Paris lãng mạn</option>
+            <option>Nhật Bản hiện đại</option>
+            <option>Hàn Quốc sôi động</option>
+            <option>Du lịch Thái Lan</option>
+          </select>
 
-        <label>Hình thức:</label>
-        <div>
-          <label
-            ><input type="radio" name="type" value="Đi riêng" required /> Đi
-            riêng</label
-          >
-          <label
-            ><input type="radio" name="type" value="Đi ghép" /> Đi ghép</label
-          >
+          <label>Hình thức:</label>
+          <div>
+            <label
+              ><input type="radio" name="type" value="Đi riêng" required /> Đi
+              riêng</label
+            >
+            <label
+              ><input type="radio" name="type" value="Đi ghép" /> Đi ghép</label
+            >
+          </div>
+
+          <label>Thời gian:</label>
+          <div>
+            <label
+              ><input type="radio" name="time" value="Trong ngày" required />
+              Trong ngày</label
+            >
+            <label><input type="radio" name="time" value="2N1Đ" /> 2N1Đ</label>
+            <label><input type="radio" name="time" value="3N2Đ" /> 3N2Đ</label>
+          </div>
+
+          <button type="submit" class="btn-submit">Đăng kí</button>
+        </form>
+
+        <!-- TOUR INFO CARD (RIGHT) -->
+        <div id="tour-info-card" class="tour-info-card">
+          <div class="tour-info-img">
+            <img id="tour-info-img" src="./asset/halong.jpg" alt="tour" />
+            <span class="tag">ĐẶT TOUR</span>
+          </div>
+          <div class="tour-info-body">
+            <p class="location" id="tour-info-location">
+              📍 Quảng Ninh, Việt Nam
+            </p>
+            <h3 id="tour-info-title">Vịnh Hạ Long</h3>
+            <p class="desc" id="tour-info-desc">
+              Trải nghiệm vẻ đẹp kỳ vĩ của hàng ngàn đảo đá vôi nhô lên từ làn
+              nước xanh ngọc lục bảo.
+            </p>
+            <div class="tour-info-price">
+              <span>GIÁ TỪ</span>
+              <b id="tour-info-price">2.500.000đ</b>
+            </div>
+          </div>
         </div>
-
-        <label>Thời gian:</label>
-        <div>
-          <label
-            ><input type="radio" name="time" value="Trong ngày" required />
-            Trong ngày</label
-          >
-          <label><input type="radio" name="time" value="2N1Đ" /> 2N1Đ</label>
-          <label><input type="radio" name="time" value="3N2Đ" /> 3N2Đ</label>
-        </div>
-
-        <button type="submit" class="btn-submit">Đăng kí</button>
-      </form>
-
-      <!-- IMAGE -->
-      <div class="image-box">
-        <img id="tour-img" src="./asset/halong.jpg" alt="tour" />
       </div>
     </div>
 
@@ -91,6 +112,6 @@
     </footer>
 
     <!-- JS -->
-    <script src="./js/pages/service.js"></script>
+    <script type="module" src="./js/pages/service.js"></script>
   </body>
 </html>

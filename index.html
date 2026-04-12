@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -10,17 +10,19 @@
     <header class="header">
       <div class="nav-container">
         <!-- Logo -->
-        <div class="logo">
-          <span class="logo-icon">🌐</span>
-          <span>ICAN-<b>TRAVEL</b></span>
-        </div>
+        <a href="./index.html" class="logo-link">
+          <div class="logo">
+            <span class="logo-icon">🌐</span>
+            <span>ICAN-<b>TRAVEL</b></span>
+          </div>
+        </a>
 
         <!-- Menu -->
         <nav class="menu">
           <a href="./index.html" class="active">Trang chủ</a>
           <a href="./place.html">Điểm đến</a>
           <a href="./service.html">Dịch vụ</a>
-          <a href="./website.html">Về chúng tôi</a>
+          <a href="./about.html">Về chúng tôi</a>
         </nav>
 
         <!-- Right -->
@@ -68,7 +70,9 @@
         <button class="nav-btn next" onclick="plusSlides(1)">❯</button>
       </div>
 
-      <button class="btn-info">Xem thêm</button>
+      <button class="btn-info">
+        <a href="./place.html">Xem thêm</a>
+      </button>
     </div>
 
     <!-- JS -->
